@@ -61,7 +61,7 @@ export const DEFAULT_SETTINGS = {
   },
 };
 
-const KEY = 'x:settings';
+const KEY = 'pnds:settings';
 
 function merge(base, extra) {
   if (Array.isArray(base)) return Array.isArray(extra) ? extra : base;

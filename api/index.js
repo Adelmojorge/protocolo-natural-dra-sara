@@ -38,11 +38,11 @@ const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ut
 
 async function loadOrder(id) {
   if (!/^XP[A-Z0-9]{5,20}$/.test(id)) return null;
-  return getJSON(`x:order:${id}`);
+  return getJSON(`pnds:order:${id}`);
 }
 
 async function saveOrder(order) {
-  await setJSON(`x:order:${order.id}`, order);
+  await setJSON(`pnds:order:${order.id}`, order);
 }
 
 function publicOrder(o, settings) {
@@ -76,8 +76,8 @@ async function publicConfig(req, res) {
 
 async function createOrder(req, res) {
   const ip = clientIp(req);
-  const rl = await cmd('INCR', `x:rl:order:${ip}`);
-  if (rl === 1) await cmd('EXPIRE', `x:rl:order:${ip}`, 3600);
+  const rl = await cmd('INCR', `pnds:rl:order:${ip}`);
+  if (rl === 1) await cmd('EXPIRE', `pnds:rl:order:${ip}`, 3600);
   if (rl > 20) return send(res, 429, { error: 'Muitas tentativas. Tente novamente mais tarde.' });
 
   const body = parseJSON(await readRaw(req));
@@ -116,7 +116,7 @@ async function createOrder(req, res) {
       const ref = await proxypayCreateReference(s.payment, order);
       order.payment.entity = ref.entity;
       order.payment.reference = ref.reference;
-      await cmd('SET', `x:ref:${ref.reference}`, order.id, 'EX', 60 * 86400);
+      await cmd('SET', `pnds:ref:${ref.reference}`, order.id, 'EX', 60 * 86400);
     } catch (e) {
       await logEvent({ type: 'proxypay', event: 'reference.error', orderId: order.id, ok: false, status: 0, response: String(e.message) });
       return send(res, 502, { error: 'Não foi possível gerar a referência agora. Tente novamente em instantes.' });
@@ -128,7 +128,7 @@ async function createOrder(req, res) {
   }
 
   await saveOrder(order);
-  await cmd('ZADD', 'x:orders', now.getTime(), order.id);
+  await cmd('ZADD', 'pnds:orders', now.getTime(), order.id);
   await fireOrderEvent(s, 'order.created', order);
   return send(res, 201, { ...publicOrder(order, s), token: order.token });
 }
@@ -145,7 +145,7 @@ async function proxypayCallback(req, res) {
   if (!proxypayVerify(s.payment, raw, req.headers['x-signature'])) return send(res, 401, { error: 'assinatura inválida' });
   const p = parseJSON(raw);
   const ref = String(p.reference_id || '');
-  const orderId = p.custom_fields?.order_id || (await cmd('GET', `x:ref:${ref}`));
+  const orderId = p.custom_fields?.order_id || (await cmd('GET', `pnds:ref:${ref}`));
   const order = orderId ? await loadOrder(orderId) : null;
   if (order && order.status !== 'paid') {
     order.payment.proxypayPaymentId = p.id;
@@ -183,12 +183,12 @@ async function adminLogin(req, res) {
 }
 
 async function listOrderIds(fromMs, toMs, limit = 3000) {
-  return cmd('ZRANGE', 'x:orders', String(toMs), String(fromMs), 'BYSCORE', 'REV', 'LIMIT', 0, limit);
+  return cmd('ZRANGE', 'pnds:orders', String(toMs), String(fromMs), 'BYSCORE', 'REV', 'LIMIT', 0, limit);
 }
 
 async function loadOrders(ids) {
   if (!ids.length) return [];
-  const vals = await cmd('MGET', ...ids.map((id) => `x:order:${id}`));
+  const vals = await cmd('MGET', ...ids.map((id) => `pnds:order:${id}`));
   return vals.filter(Boolean).map((v) => JSON.parse(v));
 }
 
@@ -307,7 +307,7 @@ async function adminTestWebhook(req, res) {
 }
 
 async function adminLogs(req, res) {
-  const raw = await cmd('LRANGE', 'x:logs', 0, 199);
+  const raw = await cmd('LRANGE', 'pnds:logs', 0, 199);
   return send(res, 200, { logs: raw.map((x) => JSON.parse(x)) });
 }
 

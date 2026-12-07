@@ -8,24 +8,24 @@ function hashPassword(password, salt) {
 }
 
 export async function adminExists() {
-  return Boolean(await cmd('EXISTS', 'x:admin'));
+  return Boolean(await cmd('EXISTS', 'pnds:admin'));
 }
 
 export async function createAdmin(email, password) {
   const salt = crypto.randomBytes(16).toString('hex');
   // NX: só cria se ainda não existir (evita dois cadastros ao mesmo tempo)
-  const ok = await cmd('SET', 'x:admin', JSON.stringify({ email: email.toLowerCase(), salt, hash: hashPassword(password, salt) }), 'NX');
+  const ok = await cmd('SET', 'pnds:admin', JSON.stringify({ email: email.toLowerCase(), salt, hash: hashPassword(password, salt) }), 'NX');
   return ok === 'OK';
 }
 
 export async function changePassword(password) {
-  const admin = await getJSON('x:admin');
+  const admin = await getJSON('pnds:admin');
   const salt = crypto.randomBytes(16).toString('hex');
-  await setJSON('x:admin', { ...admin, salt, hash: hashPassword(password, salt) });
+  await setJSON('pnds:admin', { ...admin, salt, hash: hashPassword(password, salt) });
 }
 
 export async function verifyLogin(email, password) {
-  const admin = await getJSON('x:admin');
+  const admin = await getJSON('pnds:admin');
   if (!admin || admin.email !== String(email).toLowerCase()) return false;
   const a = Buffer.from(admin.hash, 'hex');
   const b = Buffer.from(hashPassword(password, admin.salt), 'hex');
@@ -34,12 +34,12 @@ export async function verifyLogin(email, password) {
 
 export async function createSession(email) {
   const token = crypto.randomBytes(32).toString('hex');
-  await cmd('SET', `x:sess:${token}`, email, 'EX', SESSION_DAYS * 86400);
+  await cmd('SET', `pnds:sess:${token}`, email, 'EX', SESSION_DAYS * 86400);
   return token;
 }
 
 export async function destroySession(token) {
-  if (token) await cmd('DEL', `x:sess:${token}`);
+  if (token) await cmd('DEL', `pnds:sess:${token}`);
 }
 
 export function readCookie(req, name) {
@@ -54,7 +54,7 @@ export function readCookie(req, name) {
 export async function currentAdmin(req) {
   const token = readCookie(req, 'xp_session');
   if (!token || !/^[a-f0-9]{64}$/.test(token)) return null;
-  const email = await cmd('GET', `x:sess:${token}`);
+  const email = await cmd('GET', `pnds:sess:${token}`);
   return email ? { email, token } : null;
 }
 
@@ -64,7 +64,7 @@ export function sessionCookie(token, maxAge = SESSION_DAYS * 86400) {
 
 // Limite simples de tentativas de login por IP
 export async function loginRateLimited(ip) {
-  const key = `x:rl:login:${ip}`;
+  const key = `pnds:rl:login:${ip}`;
   const n = await cmd('INCR', key);
   if (n === 1) await cmd('EXPIRE', key, 900);
   return n > 10;

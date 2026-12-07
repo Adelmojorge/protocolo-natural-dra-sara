@@ -5,8 +5,8 @@ const sha256 = (v) => crypto.createHash('sha256').update(String(v).trim().toLowe
 
 async function logEvent(entry) {
   try {
-    await cmd('LPUSH', 'x:logs', JSON.stringify({ at: new Date().toISOString(), ...entry }));
-    await cmd('LTRIM', 'x:logs', 0, 199);
+    await cmd('LPUSH', 'pnds:logs', JSON.stringify({ at: new Date().toISOString(), ...entry }));
+    await cmd('LTRIM', 'pnds:logs', 0, 199);
   } catch { /* log nunca deve derrubar o fluxo */ }
 }
 
