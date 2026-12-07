@@ -56,6 +56,7 @@ export const DEFAULT_SETTINGS = {
   },
   webhooks: [],
   sales: {
+    muxPlaybackId: 'Ma02eTCrXfmBW02cKg1jPz5yI018aH901Dd6yKw6RC5oXL00',
     videoUrl: 'https://iframe.mediadelivery.net/embed/770366/01cce4fe-3f62-4404-94e2-b3c3c496d33e?autoplay=false&preload=true&responsive=true&showSpeed=false&showHeatmap=false',
     ctaSeconds: 1020,
   },

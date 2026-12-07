@@ -36,6 +36,8 @@
     .player .progress { z-index: 6; pointer-events: none; background: #ffffff2e; height: 5px; position: absolute; bottom: 0; left: 0; right: 0; }
     .player .progress div { background: #e00; height: 100%; width: 0; transition: width .4s ease-out; }
     @media (max-width: 480px) { .player .play { width: 72px; height: 72px; } .player .play svg { width: 30px; height: 30px; } }
+    .mux-wrap { width: 100%; max-width: 720px; margin: 20px auto 0; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 40px #00000059; background: #000; }
+    mux-player { display: block; width: 100%; aspect-ratio: 16 / 9; --accent-color: #dc1f2e; }
     .cta-wrap { margin-top: 24px; display: flex; justify-content: center; }
     .cta { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--brand); color: #fff; text-decoration: none; padding: 16px 32px; font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; box-shadow: 0 10px 24px #dc1f2e40; animation: pulse-soft 2s ease-in-out infinite; transition: transform .2s; }
     .cta:hover { transform: scale(1.05); }
@@ -66,7 +68,9 @@
     <h1><span class="hl">Dra. Sara, nutricionista:</span> revela o chá caseiro que faz parte do protocolo usado pelas pacientes da clínica</h1>
     <p class="sub">Assista o vídeo até ao final</p>
 
-    <div class="player-wrap">
+    <div class="mux-wrap hidden" id="muxWrap"></div>
+
+    <div class="player-wrap hidden" id="bunnyWrap">
       <div class="player" id="player">
         <iframe id="video" title="Vídeo da Dra. Sara" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"></iframe>
         <div class="overlay" id="overlay"></div>
@@ -165,6 +169,25 @@
       document.head.appendChild(s);
     }
 
+    // Player Mux (com Mux Data incluído)
+    var DEFAULT_MUX = 'Ma02eTCrXfmBW02cKg1jPz5yI018aH901Dd6yKw6RC5oXL00';
+    function initMux(id) {
+      var wrap = document.getElementById('muxWrap');
+      wrap.classList.remove('hidden');
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/@mux/mux-player@3';
+      s.onload = function () {
+        var mp = document.createElement('mux-player');
+        mp.setAttribute('playback-id', id);
+        mp.setAttribute('playsinline', '');
+        mp.setAttribute('metadata-video-title', 'Protocolo Natural Dra. Sara');
+        mp.addEventListener('timeupdate', function () { if (mp.currentTime >= ctaSeconds) showCta(); });
+        mp.addEventListener('ended', showCta);
+        wrap.appendChild(mp);
+      };
+      document.head.appendChild(s);
+    }
+
     document.getElementById('playBtn').onclick = play;
     document.getElementById('overlay').onclick = function () { playerEl.classList.contains('started') ? toggle() : play(); };
     document.getElementById('toggleBtn').onclick = toggle;
@@ -181,7 +204,10 @@
         if (ctaSeconds === 0) showCta();
       }
       if (cfg && cfg.store && cfg.store.whatsapp) document.getElementById('waLink').href = 'https://wa.me/' + cfg.store.whatsapp;
-      initPlayer((cfg && cfg.sales && cfg.sales.videoUrl) || DEFAULT_VIDEO);
+      var muxId = cfg && cfg.sales ? cfg.sales.muxPlaybackId : DEFAULT_MUX;
+      if (muxId === undefined) muxId = DEFAULT_MUX;
+      if (muxId) initMux(muxId);
+      else { document.getElementById('bunnyWrap').classList.remove('hidden'); initPlayer((cfg && cfg.sales && cfg.sales.videoUrl) || DEFAULT_VIDEO); }
     });
   </script>
 </body>

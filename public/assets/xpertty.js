@@ -420,6 +420,7 @@
         '<p class="help">A Utmify não tem a opção "Multicaixa"; escolha o método que prefere ver nos relatórios. Cada pedido é enviado como <code>waiting_payment</code> e atualizado para <code>paid</code>/<code>refused</code>.</p></div></div>' +
         '</div>' +
         '<div class="card" style="margin-top:16px"><div class="card-h"><h3>Página de vendas</h3></div><div class="card-b grid g2">' +
+        '<label style="grid-column:1/-1">Playback ID do vídeo Mux (tem prioridade; deixe vazio para usar o Bunny)<input id="sMux" value="' + esc(s.sales.muxPlaybackId || '') + '"></label>' +
         '<label style="grid-column:1/-1">URL do vídeo (embed Bunny Stream)<input id="sVid" value="' + esc(s.sales.videoUrl) + '"></label>' +
         '<label>Mostrar botão de compra após (segundos)<input id="sCta" type="number" min="0" value="' + s.sales.ctaSeconds + '"></label>' +
         '<p class="help" style="align-self:end">Use <code>0</code> para mostrar o botão logo ao abrir a página.</p>' +
@@ -428,7 +429,7 @@
       $('#saveInt').onclick = function () {
         saveSettings({
           tracking: { metaPixelId: $('#mpId').value.trim(), metaCapiToken: $('#mpTok').value.trim(), metaTestEventCode: $('#mpTest').value.trim(), utmifyPixelId: $('#uPix').value.trim(), utmifyApiToken: $('#uTok').value.trim(), utmifyPaymentMethod: $('#uPm').value },
-          sales: { videoUrl: $('#sVid').value.trim(), ctaSeconds: Number($('#sCta').value) || 0 }
+          sales: { muxPlaybackId: $('#sMux').value.trim(), videoUrl: $('#sVid').value.trim(), ctaSeconds: Number($('#sCta').value) || 0 }
         }).then(function () { route(); }).catch(function () {});
       };
     });
