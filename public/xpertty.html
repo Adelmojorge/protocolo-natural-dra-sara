@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xpertty — Painel</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/xpertty-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/xpertty.css">
+</head>
+<body>
+  <div id="auth" class="auth hidden">
+    <div class="auth-card">
+      <div class="brand big"><span class="logo">X</span><span>Xpertty</span></div>
+      <h1 id="authTitle">Entrar no painel</h1>
+      <p id="authSub" class="muted">Acesse a sua conta para gerir vendas e integrações.</p>
+      <form id="authForm" autocomplete="on">
+        <label>Email<input id="aEmail" type="email" required autocomplete="username"></label>
+        <label>Senha<input id="aPass" type="password" required minlength="8" autocomplete="current-password"></label>
+        <label id="aPass2Wrap" class="hidden">Confirmar senha<input id="aPass2" type="password" minlength="8" autocomplete="new-password"></label>
+        <p id="authErr" class="err"></p>
+        <button class="btn primary full" id="authBtn" type="submit">Entrar</button>
+      </form>
+      <div id="noRedis" class="notice hidden">
+        <strong>Banco de dados não ligado.</strong> No projeto da Vercel, abra <em>Storage</em>, crie um banco <em>Upstash for Redis</em> e ligue-o a este projeto. Depois faça um novo deploy.
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="logo">X</span><span>Xpertty</span></div>
+      <nav id="nav">
+        <a href="#/dashboard" data-r="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</a>
+        <a href="#/vendas" data-r="vendas"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Vendas<span class="pill" id="pendingBadge"></span></a>
+        <a href="#/produtos" data-r="produtos"><svg viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>Produtos</a>
+        <a href="#/pagamentos" data-r="pagamentos"><svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>Pagamentos</a>
+        <a href="#/integracoes" data-r="integracoes"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>Integrações</a>
+        <a href="#/webhooks" data-r="webhooks"><svg viewBox="0 0 24 24"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></svg>Webhooks</a>
+        <a href="#/configuracoes" data-r="configuracoes"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Configurações</a>
+      </nav>
+      <div class="side-foot">
+        <a href="/" target="_blank" class="ghost-link">Ver página de vendas ↗</a>
+        <a href="/checkout" target="_blank" class="ghost-link">Ver checkout ↗</a>
+        <div class="me"><span class="avatar" id="meAvatar">A</span><span class="grow ellipsis" id="meEmail"></span><button class="icon-btn" id="logoutBtn" title="Sair"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="grow"></div>
+        <div id="topActions"></div>
+      </header>
+      <div class="content" id="view"></div>
+    </div>
+  </div>
+
+  <div id="drawer" class="drawer hidden"><div class="drawer-bg" data-close></div><div class="drawer-panel" id="drawerPanel"></div></div>
+  <div id="modal" class="modal hidden"><div class="modal-box" id="modalBox"></div></div>
+  <div id="toasts" class="toasts"></div>
+
+  <script src="/assets/xpertty.js"></script>
+</body>
+</html>

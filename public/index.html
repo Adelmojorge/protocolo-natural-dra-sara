@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protocolo Natural Dra. Sara — Nutricionista</title>
+  <meta name="description" content="A Dra. Sara, nutricionista, apresenta o chá caseiro que faz parte do protocolo usado pelas pacientes da clínica.">
+  <meta property="og:title" content="Protocolo Natural Dra. Sara">
+  <meta property="og:description" content="Conheça o protocolo natural da nutricionista Dra. Sara.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="/assets/track.js"></script>
+  <style>
+    :root { --brand: #dc1f2e; --fg: #1f1f1f; --muted: #707070; --border: #e3e3e3; --card: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--fg); background: #fff; }
+    header { background: var(--brand); color: #fff; }
+    .header-inner { max-width: 48rem; margin: 0 auto; padding: 12px 16px; text-align: center; }
+    .header-inner .tag { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+    .header-inner p { margin: 4px 0 0; font-size: 13px; }
+    main { max-width: 48rem; margin: 0 auto; padding: 24px 16px; }
+    h1 { text-align: center; font-size: clamp(20px, 4.4vw, 30px); font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.2; margin: 8px 0 0; }
+    h1 .hl { color: var(--brand); }
+    .sub { text-align: center; margin: 16px 0 0; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .player-wrap { width: 100%; max-width: 440px; margin: 20px auto 0; }
+    .player { aspect-ratio: 9/16; background: #000; border-radius: 14px; width: 100%; position: relative; overflow: hidden; box-shadow: 0 12px 40px #00000059; }
+    .player iframe { border: 0; width: 100%; height: 100%; position: absolute; inset: 0; }
+    .player .overlay { z-index: 2; cursor: pointer; position: absolute; inset: 0; }
+    .player .play { z-index: 4; color: #fff; cursor: pointer; background: #e00; border: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; width: 92px; height: 92px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 12px #ee000040, 0 10px 30px #00000080; }
+    .player .play svg { width: 38px; height: 38px; margin-left: 5px; }
+    .player .controls { z-index: 5; background: linear-gradient(#0000, #000000bf); gap: 6px; padding: 8px 10px; display: none; position: absolute; bottom: 5px; left: 0; right: 0; }
+    .player.started .controls { display: flex; }
+    .player.started .play { display: none; }
+    .player .ctrl { color: #fff; cursor: pointer; background: none; border: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; }
+    .player .progress { z-index: 6; pointer-events: none; background: #ffffff2e; height: 5px; position: absolute; bottom: 0; left: 0; right: 0; }
+    .player .progress div { background: #e00; height: 100%; width: 0; transition: width .4s ease-out; }
+    @media (max-width: 480px) { .player .play { width: 72px; height: 72px; } .player .play svg { width: 30px; height: 30px; } }
+    .cta-wrap { margin-top: 24px; display: flex; justify-content: center; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--brand); color: #fff; text-decoration: none; padding: 16px 32px; font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; box-shadow: 0 10px 24px #dc1f2e40; animation: pulse-soft 2s ease-in-out infinite; transition: transform .2s; }
+    .cta:hover { transform: scale(1.05); }
+    @keyframes pulse-soft { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+    .hidden { display: none !important; }
+    .reviews { margin: 32px auto 0; max-width: 28rem; border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: 0 1px 3px #0000000f; overflow: hidden; }
+    .reviews-head { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 700; }
+    .reviews-head svg { color: var(--brand); }
+    .review { display: flex; gap: 12px; padding: 12px 16px; }
+    .review + .review { border-top: 1px solid #f1f1f1; }
+    .avatar { flex-shrink: 0; width: 34px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; font-weight: 700; }
+    .review .name { font-size: 12px; font-weight: 700; margin: 0; }
+    .review .text { font-size: 14px; color: #333; margin: 2px 0 0; }
+    .reviews-foot { border-top: 1px solid var(--border); padding: 8px 16px; text-align: center; font-size: 11px; color: var(--muted); }
+    footer { max-width: 48rem; margin: 0 auto; padding: 24px 16px 40px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.6; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="tag">Emagrecimento</div>
+      <p>Clínica Dra. Sara — Luanda</p>
+    </div>
+  </header>
+
+  <main>
+    <h1><span class="hl">Dra. Sara, nutricionista:</span> revela o chá caseiro que faz parte do protocolo usado pelas pacientes da clínica</h1>
+    <p class="sub">Assista o vídeo até ao final</p>
+
+    <div class="player-wrap">
+      <div class="player" id="player">
+        <iframe id="video" title="Vídeo da Dra. Sara" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"></iframe>
+        <div class="overlay" id="overlay"></div>
+        <button class="play" id="playBtn" aria-label="Reproduzir">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+        </button>
+        <div class="controls">
+          <button class="ctrl" id="toggleBtn" aria-label="Pausar">
+            <svg id="icPause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>
+            <svg id="icPlay" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+          </button>
+          <button class="ctrl" id="muteBtn" aria-label="Silenciar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path id="icWave" d="M16 9a5 5 0 0 1 0 6"/><path id="icX" class="hidden" d="M22 9l-6 6M16 9l6 6"/></svg>
+          </button>
+        </div>
+        <div class="progress"><div id="progress"></div></div>
+      </div>
+    </div>
+
+    <div class="cta-wrap hidden" id="ctaWrap">
+      <a class="cta" id="cta" href="/checkout">Eu quero o protocolo</a>
+    </div>
+
+    <section class="reviews" aria-labelledby="reviewsTitle">
+      <div class="reviews-head">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9.5a5.5 5.5 0 0 1 9.6-3.7.56.56 0 0 0 .8 0A5.5 5.5 0 0 1 22 9.5c0 2.3-1.5 4-3 5.5l-5.5 5.3a2 2 0 0 1-3 0L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>
+        <span id="reviewsTitle">O que dizem as nossas pacientes</span>
+      </div>
+      <div id="reviewList"></div>
+      <p class="reviews-foot">Depoimentos de pacientes da clínica, publicados com autorização. Resultados variam de pessoa para pessoa.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Resultados variam de pessoa para pessoa. Este conteúdo é informativo e não substitui o acompanhamento de um profissional de saúde. Se está grávida, a amamentar, toma medicação ou tem alguma doença, fale com o seu médico antes de iniciar qualquer protocolo.</p>
+    <p>© <span id="year"></span> Clínica Dra. Sara · <a id="waLink" href="https://wa.me/244923349722" target="_blank" rel="noopener">Contacto</a></p>
+  </footer>
+
+  <script>
+    var REVIEWS = [
+      { name: 'Lucia Kiala', text: 'Eu comecei há 2 semanas e já perdi 5kg 😍' },
+      { name: 'Teresa Domingos', text: 'Nunca pensei que fosse tão simples.' },
+      { name: 'Joana Cardoso', text: 'A minha irmã fez e emagreceu 11kg, estou impressionada.' },
+      { name: 'Isabel Fernandes', text: 'Já tinha tentado de tudo… só isto resultou 🙏' },
+      { name: 'Domingas Paulo', text: 'As minhas roupas antigas voltaram a servir ❤️' }
+    ];
+    var COLORS = ['#dc1f2e', '#0f9b8e', '#2f5f73', '#9b4dca', '#e8664d'];
+    document.getElementById('reviewList').innerHTML = REVIEWS.map(function (r, i) {
+      return '<div class="review"><div class="avatar" style="background:' + COLORS[i % COLORS.length] + '">' + r.name.charAt(0) +
+        '</div><div><p class="name">' + r.name + '</p><p class="text">' + r.text + '</p></div></div>';
+    }).join('');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Link do checkout mantém as UTMs
+    var cta = document.getElementById('cta');
+    var params = new URLSearchParams(window.xpUtm ? window.xpUtm() : {});
+    cta.href = '/checkout' + (params.toString() ? '?' + params.toString() : '');
+    cta.addEventListener('click', function () { window.xpTrack && window.xpTrack('Lead'); });
+
+    // Player (Bunny Stream via player.js)
+    var DEFAULT_VIDEO = 'https://iframe.mediadelivery.net/embed/770366/01cce4fe-3f62-4404-94e2-b3c3c496d33e?autoplay=false&preload=true&responsive=true&showSpeed=false&showHeatmap=false';
+    var ctaSeconds = 1020;
+    var iframe = document.getElementById('video');
+    var playerEl = document.getElementById('player');
+    var player = null, muted = false, ctaShown = false;
+
+    function showCta() {
+      if (ctaShown) return; ctaShown = true;
+      document.getElementById('ctaWrap').classList.remove('hidden');
+    }
+    function setPlaying(p) {
+      document.getElementById('icPause').classList.toggle('hidden', !p);
+      document.getElementById('icPlay').classList.toggle('hidden', p);
+    }
+    function play() { player && player.play(); }
+    function toggle() { if (!player) return; player.getPaused(function (p) { p ? player.play() : player.pause(); }); }
+
+    function initPlayer(src) {
+      iframe.src = src;
+      var s = document.createElement('script');
+      s.src = 'https://assets.mediadelivery.net/playerjs/player-0.1.0.min.js';
+      s.onload = function () {
+        player = new window.playerjs.Player(iframe);
+        player.on('ready', function () {
+          player.getMuted(function (m) { muted = !!m; });
+          player.on('play', function () { playerEl.classList.add('started'); setPlaying(true); });
+          player.on('pause', function () { setPlaying(false); });
+          player.on('ended', function () { setPlaying(false); showCta(); });
+          player.on('timeupdate', function (d) {
+            if (!d || typeof d.seconds !== 'number') return;
+            if (d.duration) document.getElementById('progress').style.width = Math.min(100, d.seconds / d.duration * 100) + '%';
+            if (d.seconds >= ctaSeconds) showCta();
+          });
+        });
+      };
+      document.head.appendChild(s);
+    }
+
+    document.getElementById('playBtn').onclick = play;
+    document.getElementById('overlay').onclick = function () { playerEl.classList.contains('started') ? toggle() : play(); };
+    document.getElementById('toggleBtn').onclick = toggle;
+    document.getElementById('muteBtn').onclick = function () {
+      if (!player) return;
+      muted ? player.unmute() : player.mute(); muted = !muted;
+      document.getElementById('icWave').classList.toggle('hidden', muted);
+      document.getElementById('icX').classList.toggle('hidden', !muted);
+    };
+
+    (window.xpConfig || Promise.resolve(null)).then(function (cfg) {
+      if (cfg && cfg.sales) {
+        if (cfg.sales.ctaSeconds >= 0) ctaSeconds = Number(cfg.sales.ctaSeconds);
+        if (ctaSeconds === 0) showCta();
+      }
+      if (cfg && cfg.store && cfg.store.whatsapp) document.getElementById('waLink').href = 'https://wa.me/' + cfg.store.whatsapp;
+      initPlayer((cfg && cfg.sales && cfg.sales.videoUrl) || DEFAULT_VIDEO);
+    });
+  </script>
+</body>
+</html>

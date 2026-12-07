@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Protocolo Natural Dra. Sara | 6 500 Kz</title>
+  <meta name="description" content="Finalize a compra do Protocolo Natural Dra. Sara. Pagamento por referência via Multicaixa Express ou ATM.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="/assets/track.js"></script>
+  <style>
+    :root {
+      --bg: #f7f7f8; --fg: #1d1b22; --muted: #6f6b78; --border: #e6e4ea; --card: #fff;
+      --primary: #6b2fd6; --primary-fg: #fff; --accent: #f3eefc; --accent-fg: #5a22c2;
+      --success: #2f9e5b; --success-fg: #fff; --input: #e6e4ea; --secondary: #f2f1f4;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Poppins, system-ui, sans-serif; background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+    button { font-family: inherit; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--success); color: var(--success-fg); padding: 12px 16px; }
+    .topbar .l { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+    .topbar .r { display: flex; align-items: center; gap: 6px; border-radius: 999px; background: #ffffff26; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+    main { width: 100%; max-width: 28rem; margin: 0 auto; padding: 16px 12px; }
+    @media (min-width: 640px) { main { max-width: 32rem; } }
+    main > * + * { margin-top: 12px; }
+    .card { border: 1px solid var(--border); background: var(--card); border-radius: 16px; padding: 16px; box-shadow: 0 1px 2px #0000000a, 0 4px 16px #00000008; }
+    .product { display: flex; gap: 12px; }
+    .product img { width: 64px; height: 64px; flex-shrink: 0; border-radius: 8px; border: 1px solid var(--border); object-fit: cover; }
+    @media (min-width: 640px) { .product img { width: 80px; height: 80px; } }
+    .product .t { font-size: 16px; font-weight: 700; line-height: 1.2; margin: 0; text-transform: uppercase; }
+    .product .s { margin: 2px 0 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .product .p { margin: 4px 0 0; font-size: 18px; font-weight: 700; color: var(--primary); }
+    .step { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .step .n { width: 28px; height: 28px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 12px; font-weight: 700; }
+    .step h2 { margin: 0; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+    .fields > * + * { margin-top: 10px; }
+    input { width: 100%; height: 44px; border-radius: 12px; border: 1px solid var(--input); background: #f2f1f466; padding: 0 12px; font-size: 14px; font-family: inherit; color: var(--fg); }
+    input::placeholder { color: var(--muted); }
+    input:focus { outline: none; box-shadow: 0 0 0 1px var(--primary); }
+    input.err { border-color: #dc2626; }
+    .method { display: flex; align-items: center; gap: 12px; border: 1px solid var(--primary); background: var(--accent); border-radius: 12px; padding: 12px; }
+    .ico { width: 40px; height: 40px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+    .ico.primary { background: var(--primary); color: var(--primary-fg); }
+    .ico.success { background: var(--success); color: var(--success-fg); }
+    .ico.accent { background: var(--accent); color: var(--accent-fg); text-align: center; font-size: 9px; font-weight: 700; line-height: 1.15; }
+    .method .ico { font-size: 10px; font-weight: 700; }
+    .grow { min-width: 0; flex: 1; }
+    .b1 { display: block; font-size: 14px; font-weight: 700; line-height: 1.2; }
+    .b2 { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .radio { width: 20px; height: 20px; flex-shrink: 0; border: 2px solid var(--primary); border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+    .radio span { width: 10px; height: 10px; border-radius: 999px; background: var(--primary); }
+    .bumps > * + * { margin-top: 10px; }
+    .bump { display: flex; width: 100%; align-items: center; gap: 12px; border: 1px solid var(--border); background: var(--card); border-radius: 12px; padding: 10px 12px; text-align: left; cursor: pointer; transition: background .15s, border-color .15s; color: var(--fg); }
+    .bump:hover { background: #f3eefc66; }
+    .bump[aria-pressed="true"] { border-color: var(--primary); background: var(--accent); }
+    .check { width: 20px; height: 20px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 2px solid var(--border); border-radius: 5px; font-size: 11px; font-weight: 700; color: #fff; }
+    .bump[aria-pressed="true"] .check { background: var(--primary); border-color: var(--primary); }
+    .bump .price { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--primary); }
+    .summary h2 { margin: 0; font-size: 14px; font-weight: 700; }
+    .total { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .total .l { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+    .total .v { font-size: 20px; font-weight: 700; color: var(--primary); text-transform: uppercase; }
+    .lines { list-style: none; margin: 12px 0 0; padding: 0; }
+    .lines li { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .lines li + li { margin-top: 6px; }
+    .lines li span:first-child { text-transform: uppercase; letter-spacing: .03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lines li span:last-child { color: var(--muted); flex-shrink: 0; }
+    .btn { margin-top: 16px; height: 48px; width: 100%; border: 0; border-radius: 999px; background: var(--primary); color: var(--primary-fg); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; cursor: pointer; box-shadow: 0 1px 3px #0000001a; transition: background .15s; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+    .btn:hover { background: #6b2fd6e6; }
+    .btn:disabled { cursor: not-allowed; opacity: .5; }
+    .btn.green { background: var(--success); }
+    .hint { margin: 8px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
+    .hint.err { color: #dc2626; }
+    .legal { margin: 12px 0 0; text-align: center; font-size: 11px; line-height: 1.6; color: var(--muted); }
+    .foot { text-align: center; padding-bottom: 8px; }
+    .foot p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 8px 0 0; font-size: 11px; color: var(--muted); }
+    .foot p.first { font-size: 12px; margin-top: 0; }
+    .foot a { color: var(--primary); font-weight: 500; }
+    .foot .copy { font-weight: 600; }
+    /* Tela de pagamento */
+    .pay-head { text-align: center; }
+    .pay-head .ok { width: 56px; height: 56px; margin: 0 auto 8px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--accent); color: var(--primary); }
+    .pay-head h2 { margin: 0; font-size: 18px; font-weight: 700; }
+    .pay-head p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .ref-grid { margin-top: 16px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .ref-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px; }
+    .ref-row + .ref-row { border-top: 1px solid var(--border); }
+    .ref-row .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; font-weight: 600; }
+    .ref-row .v { font-size: 18px; font-weight: 700; letter-spacing: .04em; }
+    .copybtn { border: 1px solid var(--border); background: var(--card); border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: var(--primary); cursor: pointer; margin-left: 8px; }
+    .status { margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: #f59e0b; animation: blink 1.6s infinite; }
+    @keyframes blink { 50% { opacity: .3; } }
+    .steps-list { margin: 12px 0 0; padding-left: 18px; font-size: 13px; color: var(--fg); line-height: 1.7; }
+    .paid .ok { background: #e7f6ed; color: var(--success); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div style="min-height:100vh">
+    <header class="topbar">
+      <span class="l">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Compra 100% Segura</span>
+      </span>
+      <span class="r">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        AO Angola
+      </span>
+    </header>
+
+    <main id="checkoutView">
+      <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Checkout do Protocolo Natural Dra. Sara</h1>
+      <section class="card">
+        <div class="product">
+          <img id="pImg" src="/assets/capa.svg" alt="Protocolo Natural Dra. Sara" width="80" height="80">
+          <div class="grow">
+            <p class="t" id="pName">Protocolo Natural Dra. Sara</p>
+            <p class="s" id="pSub">Guia completo em PDF + acesso imediato</p>
+            <p class="p" id="pPrice">6 500 Kz</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="step"><span class="n">1</span><h2>Seus dados</h2></div>
+        <div class="fields">
+          <input id="fName" type="text" aria-label="Nome completo" placeholder="Nome completo" maxlength="100" autocomplete="name">
+          <input id="fPhone" type="tel" aria-label="Telefone" placeholder="+244 900 000 000" maxlength="20" autocomplete="tel">
+          <input id="fEmail" type="email" aria-label="Email" placeholder="Email" maxlength="255" autocomplete="email">
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="step"><span class="n">2</span><h2>Método de pagamento</h2></div>
+        <div class="method">
+          <span class="ico primary">REF.</span>
+          <span class="grow">
+            <span class="b1">Referência Multicaixa</span>
+            <span class="b2" style="text-transform:uppercase">Multicaixa Express ou ATM</span>
+          </span>
+          <span class="radio"><span></span></span>
+        </div>
+      </section>
+
+      <section class="card" id="bumpsCard">
+        <div class="step"><span class="n">3</span><h2>Ofertas exclusivas</h2></div>
+        <div class="bumps" id="bumps"></div>
+      </section>
+
+      <section class="card summary">
+        <h2>Resumo do pedido</h2>
+        <div class="total"><span class="l">Total</span><span class="v" id="total">6 500 Kz</span></div>
+        <ul class="lines" id="lines"></ul>
+        <button class="btn" id="submitBtn" disabled>Gerar referência</button>
+        <p class="hint" id="hint">Preencha os campos acima para continuar</p>
+        <p class="legal">Ao concluir esta compra, confirmo que a Xpertty apenas processa o pedido e não é responsável pelo conteúdo do produto.</p>
+      </section>
+
+      <div class="foot">
+        <p class="first">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Precisa de ajuda? <a class="waLink" href="https://wa.me/244923349722" target="_blank" rel="noreferrer">Contato do vendedor</a>
+        </p>
+        <p>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Pagamento seguro via <strong style="color:var(--fg)">Referência Multicaixa</strong>
+        </p>
+        <p class="copy">© <span class="yr"></span> Xpertty — Pagamento 100% Seguro</p>
+      </div>
+    </main>
+
+    <main id="payView" class="hidden">
+      <section class="card" id="payCard">
+        <div class="pay-head" id="payHead">
+          <div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg></div>
+          <h2>Referência gerada</h2>
+          <p>Pague no Multicaixa Express ou num ATM usando os dados abaixo.</p>
+        </div>
+        <div class="ref-grid" id="refGrid">
+          <div class="ref-row"><span class="k">Entidade</span><span><span class="v" id="rEntity">—</span><button class="copybtn" data-copy="rEntity">Copiar</button></span></div>
+          <div class="ref-row"><span class="k">Referência</span><span><span class="v" id="rRef">—</span><button class="copybtn" data-copy="rRef">Copiar</button></span></div>
+          <div class="ref-row"><span class="k">Valor</span><span class="v" id="rAmount" style="color:var(--primary)">—</span></div>
+          <div class="ref-row"><span class="k">Pedido</span><span class="v" id="rOrder" style="font-size:14px">—</span></div>
+        </div>
+        <div id="noRef" class="hidden">
+          <p class="hint" style="font-size:13px;color:var(--fg)">O seu pedido foi registado. A equipa da clínica vai enviar-lhe os dados de pagamento pelo WhatsApp.</p>
+        </div>
+        <ol class="steps-list" id="howTo">
+          <li>Abra o Multicaixa Express (ou vá a um ATM) e escolha <strong>Pagamentos → Pagamento por Referência</strong>.</li>
+          <li>Introduza a entidade, a referência e o valor exato.</li>
+          <li>Confirme o pagamento. <span id="instr"></span></li>
+        </ol>
+        <p class="hint" id="expires"></p>
+        <a class="btn green" id="waProof" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+          Enviar comprovativo pelo WhatsApp
+        </a>
+        <div class="status" id="statusLine"><span class="dot"></span> A aguardar confirmação do pagamento…</div>
+      </section>
+
+      <section class="card summary">
+        <h2>Resumo do pedido</h2>
+        <ul class="lines" id="payLines"></ul>
+      </section>
+      <div class="foot"><p class="copy">© <span class="yr"></span> Xpertty — Pagamento 100% Seguro</p></div>
+    </main>
+  </div>
+
+  <script>
+    var fmt = function (n) { return Number(n).toLocaleString('fr-FR').replace(/ | /g, ' ') + ' Kz'; };
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var $ = function (id) { return document.getElementById(id); };
+    document.querySelectorAll('.yr').forEach(function (e) { e.textContent = new Date().getFullYear(); });
+
+    var ICONS = {
+      whatsapp: '<span class="ico success"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>',
+      vitalicio: '<span class="ico accent">ACESSO<br>VITAL.</span>',
+      calendar: '<span class="ico primary"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span>',
+      gift: '<span class="ico primary"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>'
+    };
+
+    var state = { product: { id: 'protocolo', name: 'Protocolo Natural Dra. Sara', price: 6500 }, bumps: [], selected: {}, whatsapp: '244923349722' };
+
+    function renderBumps() {
+      $('bumpsCard').classList.toggle('hidden', !state.bumps.length);
+      $('bumps').innerHTML = state.bumps.map(function (b) {
+        var on = !!state.selected[b.id];
+        return '<button type="button" class="bump" data-id="' + esc(b.id) + '" aria-pressed="' + on + '">' +
+          '<span class="check">' + (on ? '✓' : '') + '</span>' + (ICONS[b.icon] || ICONS.gift) +
+          '<span class="grow"><span class="b1">' + esc(b.title) + '</span><span class="b2">' + esc(b.description) + '</span>' +
+          '<span class="price">Por apenas ' + fmt(b.price) + '</span></span></button>';
+      }).join('');
+    }
+    function items() {
+      return [{ name: state.product.name, price: state.product.price }].concat(state.bumps.filter(function (b) { return state.selected[b.id]; }).map(function (b) { return { name: b.title, price: b.price }; }));
+    }
+    function renderSummary() {
+      var it = items(), total = it.reduce(function (a, i) { return a + Number(i.price); }, 0);
+      $('total').textContent = fmt(total);
+      $('lines').innerHTML = it.map(function (i) { return '<li><span>' + esc(i.name) + '</span><span>' + fmt(i.price) + '</span></li>'; }).join('');
+    }
+    $('bumps').addEventListener('click', function (e) {
+      var b = e.target.closest('.bump'); if (!b) return;
+      state.selected[b.dataset.id] = !state.selected[b.dataset.id];
+      renderBumps(); renderSummary();
+    });
+
+    function valid() {
+      var n = $('fName').value.trim(), p = $('fPhone').value.replace(/\D/g, ''), e = $('fEmail').value.trim();
+      return n.length >= 3 && p.length >= 9 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+    }
+    ['fName', 'fPhone', 'fEmail'].forEach(function (id) {
+      $(id).addEventListener('input', function () {
+        var ok = valid();
+        $('submitBtn').disabled = !ok;
+        $('hint').classList.remove('err');
+        $('hint').textContent = ok ? 'Clique para gerar a sua referência de pagamento' : 'Preencha os campos acima para continuar';
+      });
+    });
+
+    var startedCheckout = false;
+    document.addEventListener('focusin', function (e) {
+      if (!startedCheckout && e.target.tagName === 'INPUT') { startedCheckout = true; window.xpTrack && window.xpTrack('InitiateCheckout', { currency: 'AOA', value: state.product.price }); }
+    });
+
+    $('submitBtn').addEventListener('click', function () {
+      if (!valid()) return;
+      var btn = $('submitBtn'); btn.disabled = true; btn.textContent = 'A gerar referência…';
+      fetch('/api/orders', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: $('fName').value, phone: $('fPhone').value, email: $('fEmail').value,
+          bumps: Object.keys(state.selected).filter(function (k) { return state.selected[k]; }),
+          utm: window.xpUtm ? window.xpUtm() : {}, fbp: window.xpCookie ? xpCookie('_fbp') : '', fbc: window.xpCookie ? xpCookie('_fbc') : '', url: location.href
+        })
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); }).then(function (res) {
+        if (!res.ok) throw new Error(res.d.error || 'Erro ao gerar referência');
+        try { sessionStorage.setItem('xp_order', JSON.stringify({ id: res.d.id, t: res.d.token })); } catch (e) {}
+        window.xpTrack && window.xpTrack('AddPaymentInfo', { currency: 'AOA', value: res.d.total });
+        history.replaceState(null, '', '/checkout?pedido=' + res.d.id + '&t=' + res.d.token);
+        showPayment(res.d, res.d.token);
+      }).catch(function (err) {
+        btn.disabled = false; btn.textContent = 'Gerar referência';
+        $('hint').textContent = err.message; $('hint').classList.add('err');
+      });
+    });
+
+    function showPayment(o, token) {
+      $('checkoutView').classList.add('hidden'); $('payView').classList.remove('hidden');
+      window.scrollTo(0, 0);
+      var hasRef = o.payment && o.payment.reference;
+      $('refGrid').classList.toggle('hidden', !hasRef);
+      $('howTo').classList.toggle('hidden', !hasRef);
+      $('noRef').classList.toggle('hidden', !!hasRef);
+      if (!hasRef) { $('payHead').querySelector('h2').textContent = 'Pedido registado'; $('payHead').querySelector('p').textContent = 'Guarde o código do pedido: ' + o.id; }
+      $('rEntity').textContent = (o.payment && o.payment.entity) || '—';
+      $('rRef').textContent = hasRef ? String(o.payment.reference).replace(/(\d{3})(?=\d)/g, '$1 ') : '—';
+      $('rAmount').textContent = fmt(o.total);
+      $('rOrder').textContent = o.id;
+      $('instr').textContent = (o.payment && o.payment.instructions) || '';
+      if (o.payment && o.payment.expiresAt) $('expires').textContent = 'Válida até ' + new Date(o.payment.expiresAt).toLocaleString('pt-PT', { dateStyle: 'short', timeStyle: 'short' });
+      $('payLines').innerHTML = o.items.map(function (i) { return '<li><span>' + esc(i.name) + '</span><span>' + fmt(i.price) + '</span></li>'; }).join('') +
+        '<li style="font-weight:700;font-size:13px"><span>Total</span><span style="color:var(--primary)">' + fmt(o.total) + '</span></li>';
+      var msg = 'Olá! Fiz o pagamento do pedido ' + o.id + ' (' + fmt(o.total) + ') em nome de ' + o.customer.name + '. Segue o comprovativo.';
+      $('waProof').href = 'https://wa.me/' + (o.whatsapp || state.whatsapp) + '?text=' + encodeURIComponent(msg);
+      if (o.status === 'paid') return showPaid(o);
+      poll(o.id, token);
+    }
+
+    function showPaid(o) {
+      $('payHead').classList.add('paid');
+      $('payHead').innerHTML = '<div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></div><h2>Pagamento confirmado!</h2><p>Obrigado, ' + esc(o.customer.name.split(' ')[0]) + '. O seu acesso está liberado.</p>';
+      $('refGrid').classList.add('hidden'); $('howTo').classList.add('hidden'); $('expires').classList.add('hidden'); $('noRef').classList.add('hidden');
+      $('statusLine').innerHTML = '';
+      var wa = $('waProof');
+      if (o.deliveryUrl) { wa.href = o.deliveryUrl; wa.className = 'btn'; wa.textContent = 'Aceder ao protocolo'; }
+      else { wa.textContent = 'Falar com a clínica no WhatsApp'; }
+      try {
+        var k = 'xp_purchase_' + o.id;
+        if (!localStorage.getItem(k)) {
+          localStorage.setItem(k, '1');
+          window.xpTrack && window.xpTrack('Purchase', { currency: 'AOA', value: o.total }, { eventID: 'Purchase-' + o.id });
+        }
+      } catch (e) {}
+    }
+
+    var pollTimer;
+    function poll(id, token) {
+      clearTimeout(pollTimer);
+      pollTimer = setTimeout(function () {
+        fetch('/api/orders/' + id + '?t=' + token).then(function (r) { return r.json(); }).then(function (o) {
+          if (o.status === 'paid') return showPaid(o);
+          if (o.status === 'refused') { $('statusLine').innerHTML = 'Pagamento não confirmado. Fale connosco pelo WhatsApp.'; return; }
+          poll(id, token);
+        }).catch(function () { poll(id, token); });
+      }, 8000);
+    }
+
+    // Carrega configuração do painel
+    (window.xpConfig || Promise.resolve(null)).then(function (cfg) {
+      if (cfg && cfg.product) {
+        state.product = cfg.product;
+        state.bumps = cfg.bumps || [];
+        state.whatsapp = cfg.store.whatsapp || state.whatsapp;
+        $('pName').textContent = cfg.product.name; $('pSub').textContent = cfg.product.subtitle;
+        $('pPrice').textContent = fmt(cfg.product.price);
+        if (cfg.product.image) { $('pImg').src = cfg.product.image; $('pImg').alt = cfg.product.name; }
+        document.title = 'Checkout — ' + cfg.product.name + ' | ' + fmt(cfg.product.price);
+        document.querySelectorAll('.waLink').forEach(function (a) { a.href = 'https://wa.me/' + state.whatsapp; });
+      }
+      renderBumps(); renderSummary();
+    });
+
+    // Voltar a um pedido já criado (link com ?pedido=…&t=…)
+    (function () {
+      var qs = new URLSearchParams(location.search);
+      var id = qs.get('pedido'), t = qs.get('t');
+      if (!id || !t) return;
+      fetch('/api/orders/' + encodeURIComponent(id) + '?t=' + encodeURIComponent(t)).then(function (r) { return r.ok ? r.json() : null; }).then(function (o) { if (o) showPayment(o, t); });
+    })();
+  </script>
+</body>
+</html>
