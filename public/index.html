@@ -266,8 +266,7 @@
 
     (window.xpConfig || Promise.resolve(null)).then(function (cfg) {
       if (cfg && cfg.sales) {
-        if (cfg.sales.ctaSeconds >= 0) ctaSeconds = Number(cfg.sales.ctaSeconds);
-        if (ctaSeconds > 0 && !ctaShown) document.getElementById('ctaWrap').classList.add('hidden');
+        // O botão de compra fica sempre visível (não depende do tempo do vídeo)
       }
       if (cfg && cfg.store && cfg.store.whatsapp) document.getElementById('waLink').href = 'https://wa.me/' + cfg.store.whatsapp;
       var muxId = cfg && cfg.sales ? cfg.sales.muxPlaybackId : DEFAULT_MUX;
