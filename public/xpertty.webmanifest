@@ -1,0 +1,21 @@
+{
+  "name": "Xpertty",
+  "short_name": "Xpertty",
+  "description": "Painel de vendas Xpertty: aprovação de pagamentos, pixel e webhooks.",
+  "id": "/xpertty",
+  "start_url": "/xpertty#/dashboard",
+  "scope": "/xpertty",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0033cc",
+  "lang": "pt",
+  "icons": [
+    { "src": "/assets/xpertty/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/xpertty/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/xpertty/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Vendas", "url": "/xpertty#/vendas", "icons": [{ "src": "/assets/xpertty/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

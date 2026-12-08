@@ -3,7 +3,9 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var kz = function (n) { return Number(n || 0).toLocaleString('fr-FR').replace(/ | /g, ' ') + ' Kz'; };
+  var hideValues = false;
+  try { hideValues = localStorage.getItem('xp_hide') === '1'; } catch (e) {}
+  var kz = function (n) { return hideValues ? '•••• Kz' : Number(n || 0).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' Kz'; };
   var dt = function (iso) { return iso ? new Date(iso).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—'; };
   var STATUS = { paid: 'Aprovada', pending: 'Pendente', refused: 'Recusada', expired: 'Expirada', refunded: 'Reembolsada' };
   var badge = function (s) { return '<span class="badge b-' + s + '">' + (STATUS[s] || s) + '</span>'; };
@@ -85,6 +87,30 @@
 
   $('#logoutBtn').onclick = function () { api('admin/logout', { method: 'POST' }).catch(function () {}).then(function () { showAuth(true); }); };
   $('#menuBtn').onclick = function () { $('#sidebar').classList.toggle('open'); };
+  $('#moreBtn').onclick = function (e) { e.preventDefault(); $('#sidebar').classList.toggle('open'); };
+  document.addEventListener('click', function (e) {
+    if ($('#sidebar').classList.contains('open') && !e.target.closest('#sidebar') && !e.target.closest('#menuBtn') && !e.target.closest('#moreBtn')) $('#sidebar').classList.remove('open');
+    if (!e.target.closest('.me-menu')) $('#mePop').classList.add('hidden');
+  });
+  $('#meBtn').onclick = function () { $('#mePop').classList.toggle('hidden'); };
+  function paintEye() {
+    $('#eyeIc').innerHTML = hideValues
+      ? '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61M2 2l20 20"/>'
+      : '<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>';
+    $('#eyeBtn').title = hideValues ? 'Mostrar valores' : 'Ocultar valores';
+  }
+  paintEye();
+  $('#eyeBtn').onclick = function () { hideValues = !hideValues; try { localStorage.setItem('xp_hide', hideValues ? '1' : '0'); } catch (e) {} paintEye(); route(); };
+  $('#themeBtn').onclick = function () {
+    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('xp_theme', next); } catch (e) {}
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = next === 'dark' ? '#070b1a' : '#0033cc';
+  };
+  function greet() {
+    var h = new Date().getHours();
+    return (h < 12 ? 'Bom dia' : h < 19 ? 'Boa tarde' : 'Boa noite') + ' 👋';
+  }
 
   function boot() {
     api('admin/status').then(function (s) {
@@ -109,7 +135,8 @@
     clearTimers();
     var r = (location.hash.replace(/^#\//, '') || 'dashboard').split('?')[0];
     if (!TITLES[r]) r = 'dashboard';
-    $$('#nav a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-r') === r); });
+    $$('#sidebar nav a, #bottomNav a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-r') === r); });
+    $('#hello').textContent = greet();
     $('#pageTitle').textContent = TITLES[r];
     $('#topActions').innerHTML = '';
     $('#sidebar').classList.remove('open');
@@ -142,13 +169,14 @@
     }).join('');
     var lines = [0, 0.5, 1].map(function (f) {
       var y = H - pad - f * (H - pad * 2);
-      return '<line class="gridl" x1="' + pad + '" x2="' + (W - pad) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (W - pad) + '" y="' + (y - 4) + '" text-anchor="end">' + (f ? kz(Math.round(max * f)) : '') + '</text>';
+      return '<line class="gridl" x1="' + pad + '" x2="' + (W - pad) + '" y1="' + y + '" y2="' + y + '"/><text x="' + pad + '" y="' + (y - 4) + '" text-anchor="start">' + (f ? kz(Math.round(max * f)) : '') + '</text>';
     }).join('');
     var step = Math.ceil(n / 8);
     var labels = data.map(function (d, i) {
       return i % step === 0 ? '<text x="' + (pad + i * bw + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + d.date.slice(8, 10) + '/' + d.date.slice(5, 7) + '</text>' : '';
     }).join('');
-    return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="stroke:none">' + lines + bars + labels + '</svg>';
+    var defs = '<defs><linearGradient id="xpGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00cc00"/><stop offset="1" stop-color="#0033cc"/></linearGradient></defs>';
+    return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="stroke:none">' + defs + lines + bars + labels + '</svg>';
   }
 
   function kpi(label, value, sub, icon, hl) {
@@ -169,7 +197,19 @@
     Promise.all([api('admin/stats?days=' + dashDays), api('admin/orders?days=' + dashDays)]).then(function (r) {
       var s = r[0], orders = r[1].orders.slice(0, 6);
       var bumps = Object.keys(s.bumpStats);
+      var goals = [1e6, 1e7, 1e8, 1e9];
+      var total = s.lifetimeRevenue || s.revenue;
+      var goal = goals.filter(function (g) { return g > total; })[0] || goals[goals.length - 1];
+      var gLabel = function (g) { return g >= 1e9 ? '1 B' : g >= 1e6 ? (g / 1e6) + ' M' : g; };
+      var pct = Math.min(100, total / goal * 100);
+      var funnel = [
+        ['Referências geradas', s.totalCount, '#0033cc'],
+        ['Pagamentos aprovados', s.paidCount, '#00cc00'],
+        ['Pendentes', s.pendingCount, '#f5a524']
+      ];
+      var fMax = Math.max(1, s.totalCount);
       $('#view').innerHTML =
+        '<div class="card journey"><div class="badge-plaque">' + gLabel(goal) + '</div><div class="grow"><div class="t"><span>Jornada Xpertty — próxima placa: <b>' + (hideValues ? '••••' : gLabel(goal) + ' Kz') + '</b></span><span><b>' + kz(total) + '</b> faturados</span></div><div class="bar"><div style="width:' + pct.toFixed(1) + '%"></div></div></div></div>' +
         '<div class="kpis">' +
         kpi('Faturamento aprovado', kz(s.revenue), s.paidCount + ' vendas aprovadas', IC.money, true) +
         kpi('Vendas aprovadas', s.paidCount, 'de ' + s.totalCount + ' pedidos gerados', IC.bag) +
@@ -178,9 +218,13 @@
         '</div>' +
         '<div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:16px" id="dashGrid">' +
         '<div class="card"><div class="card-h"><h3>Faturamento por dia</h3></div><div class="card-b">' + chartSvg(s.byDay) + '</div></div>' +
+        '<div class="grid" style="align-content:start">' +
+        '<div class="card"><div class="card-h"><h3>Funil de conversão</h3></div><div class="funnel">' + funnel.map(function (f) {
+          return '<div class="step"><div class="row"><span>' + f[0] + '</span><span>' + f[1] + '</span></div><div class="track"><div style="width:' + (f[1] / fMax * 100) + '%;background:' + f[2] + '"></div></div></div>';
+        }).join('') + '<div class="help">Taxa de aprovação: <b style="color:var(--fg)">' + Math.round(s.conversion * 100) + '%</b></div></div></div>' +
         '<div class="card"><div class="card-h"><h3>Order bumps aprovados</h3></div>' +
         (bumps.length ? bumps.map(function (b) { return '<div class="list-row"><span class="grow ellipsis">' + esc(b) + '</span><b>' + s.bumpStats[b] + '</b></div>'; }).join('') : '<div class="empty">Ainda sem order bumps vendidos.</div>') +
-        '</div></div>' +
+        '</div></div></div>' +
         '<div class="card" style="margin-top:16px"><div class="card-h"><h3>Últimas vendas</h3><div class="grow"></div><a class="btn sm" href="#/vendas">Ver todas</a></div>' +
         ordersTable(orders, true) + '</div>';
       if (window.innerWidth < 900) $('#dashGrid').style.gridTemplateColumns = '1fr';
@@ -197,11 +241,11 @@
     if (!orders.length) return '<div class="empty"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><div>Nenhuma venda encontrada.</div></div>';
     return '<div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Valor</th>' + (compact ? '' : '<th>Referência</th>') + '<th>Data</th><th>Status</th><th style="text-align:right">Ações</th></tr></thead><tbody>' +
       orders.map(function (o) {
-        return '<tr data-id="' + o.id + '"><td class="mono">' + o.id + '</td><td class="cust"><div class="n">' + esc(o.customer.name) + '</div><div class="e">' + esc(o.customer.phone) + '</div></td>' +
-          '<td><b>' + kz(o.total) + '</b>' + (o.items.length > 1 ? '<div class="e muted" style="font-size:12px">+' + (o.items.length - 1) + ' bump(s)</div>' : '') + '</td>' +
-          (compact ? '' : '<td class="mono">' + esc((o.payment && o.payment.reference) || '—') + '</td>') +
-          '<td class="muted">' + dt(o.createdAt) + '</td><td>' + badge(o.status) + '</td><td><div class="row-actions">' +
-          (o.status === 'pending' || o.status === 'expired' ? '<button class="btn sm primary" data-act="paid">Aprovar</button><button class="btn sm danger" data-act="refused">Recusar</button>' : '') +
+        return '<tr data-id="' + o.id + '"><td class="mono c-id">' + o.id + '</td><td class="cust c-cust"><div class="n">' + esc(o.customer.name) + '</div><div class="e">' + esc(o.customer.phone) + '</div></td>' +
+          '<td class="c-val"><b>' + kz(o.total) + '</b>' + (o.items.length > 1 ? '<div class="e muted" style="font-size:12px">+' + (o.items.length - 1) + ' bump(s)</div>' : '') + '</td>' +
+          (compact ? '' : '<td class="mono c-ref">' + esc((o.payment && o.payment.reference) || '—') + '</td>') +
+          '<td class="muted c-date">' + dt(o.createdAt) + '</td><td class="c-status">' + badge(o.status) + '</td><td class="c-act"><div class="row-actions">' +
+          (o.status === 'pending' || o.status === 'expired' ? '<button class="btn sm success" data-act="paid">Aprovar</button><button class="btn sm danger" data-act="refused">Recusar</button>' : '') +
           '</div></td></tr>';
       }).join('') + '</tbody></table></div>';
   }
@@ -305,7 +349,7 @@
         return '<li><span class="tdot"></span><div><b>' + (STATUS[h.status] || h.status) + '</b> <span class="muted">por ' + esc(h.by) + ' · ' + dt(h.at) + '</span>' + (h.note ? '<div class="muted">' + esc(h.note) + '</div>' : '') + '</div></li>';
       }).join('') + '</ul></div>' +
       '<div class="d-actions">' +
-      (o.status === 'pending' || o.status === 'expired' ? '<button class="btn primary" data-s="paid">Aprovar pagamento</button><button class="btn danger" data-s="refused">Recusar</button>' : '') +
+      (o.status === 'pending' || o.status === 'expired' ? '<button class="btn success" data-s="paid">Aprovar pagamento</button><button class="btn danger" data-s="refused">Recusar</button>' : '') +
       (o.status === 'paid' ? '<button class="btn danger" data-s="refunded">Marcar reembolso</button>' : '') +
       (o.status === 'refused' ? '<button class="btn" data-s="pending">Voltar a pendente</button>' : '') +
       '<button class="btn" id="resendBtn">Reenviar eventos</button>' +
@@ -510,6 +554,28 @@
   }
 
   var VIEWS = { dashboard: viewDashboard, vendas: viewVendas, produtos: viewProdutos, pagamentos: viewPagamentos, integracoes: viewIntegracoes, webhooks: viewWebhooks, configuracoes: viewConfiguracoes };
+
+  // ---------------- App instalável (PWA) ----------------
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/xpertty-sw.js', { scope: '/xpertty' }).catch(function () {}); });
+  }
+  var deferredPrompt = null;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferredPrompt = e;
+    if (!standalone) $('#installCard').classList.remove('hidden');
+  });
+  if (isIOS && !standalone) {
+    $('#installCard').classList.remove('hidden');
+    $('#installTxt').textContent = 'No iPhone: toque em Partilhar e depois em “Adicionar ao ecrã principal”.';
+    $('#installBtn').classList.add('hidden');
+  }
+  $('#installBtn').onclick = function () {
+    if (!deferredPrompt) { toast('No menu do navegador, escolha “Instalar app” ou “Adicionar ao ecrã principal”.'); return; }
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function () { deferredPrompt = null; $('#installCard').classList.add('hidden'); });
+  };
 
   boot();
 })();

@@ -36,8 +36,13 @@
     .player .progress { z-index: 6; pointer-events: none; background: #ffffff2e; height: 5px; position: absolute; bottom: 0; left: 0; right: 0; }
     .player .progress div { background: #e00; height: 100%; width: 0; transition: width .4s ease-out; }
     @media (max-width: 480px) { .player .play { width: 72px; height: 72px; } .player .play svg { width: 30px; height: 30px; } }
-    .mux-wrap { width: 100%; max-width: 440px; margin: 20px auto 0; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 40px #00000059; background: #000; }
-    mux-player { display: block; width: 100%; aspect-ratio: 9 / 16; --accent-color: #dc1f2e; }
+    .mux-wrap { position: relative; width: 100%; max-width: 440px; margin: 20px auto 0; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 40px #00000059; background: #000; }
+    mux-player { display: block; width: 100%; aspect-ratio: 9 / 16; --accent-color: #dc1f2e;
+      /* esconde o tempo real e a barra de busca */
+      --time-range: none; --time-display: none; --duration-display: none; --seek-backward-button: none; --seek-forward-button: none;
+      --playback-rate-button: none; --rendition-menu-button: none; --captions-button: none; --airplay-button: none; --cast-button: none; --pip-button: none; }
+    .fake-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #ffffff2e; z-index: 5; pointer-events: none; }
+    .fake-progress div { height: 100%; width: 0; background: #e00; transition: width .5s ease-out; }
     .cta-wrap { margin-top: 24px; display: flex; justify-content: center; }
     .cta { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--brand); color: #fff; text-decoration: none; padding: 16px 32px; font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; box-shadow: 0 10px 24px #dc1f2e40; animation: pulse-soft 2s ease-in-out infinite; transition: transform .2s; }
     .cta:hover { transform: scale(1.05); }
@@ -132,7 +137,7 @@
 
     // Player (Bunny Stream via player.js)
     var DEFAULT_VIDEO = 'https://iframe.mediadelivery.net/embed/770366/01cce4fe-3f62-4404-94e2-b3c3c496d33e?autoplay=false&preload=true&responsive=true&showSpeed=false&showHeatmap=false';
-    var ctaSeconds = 1020;
+    var ctaSeconds = 60;
     var iframe = document.getElementById('video');
     var playerEl = document.getElementById('player');
     var player = null, muted = false, ctaShown = false;
@@ -180,10 +185,29 @@
         var mp = document.createElement('mux-player');
         mp.setAttribute('playback-id', id);
         mp.setAttribute('playsinline', '');
+        mp.setAttribute('nohotkeys', '');
         mp.setAttribute('metadata-video-title', 'Protocolo Natural Dra. Sara');
-        mp.addEventListener('timeupdate', function () { if (mp.currentTime >= ctaSeconds) showCta(); });
-        mp.addEventListener('ended', showCta);
+        var bar = document.createElement('div');
+        bar.className = 'fake-progress';
+        bar.innerHTML = '<div></div>';
+        var fill = bar.firstChild, shown = 0;
+        mp.addEventListener('timeupdate', function () {
+          var t = mp.currentTime || 0, d = mp.duration || 0;
+          if (t >= ctaSeconds) showCta();
+          fill.style.width = progressFor(t, d) + '%';
+        });
+        mp.addEventListener('ended', function () { fill.style.width = '100%'; showCta(); });
+        // Progresso visual: avança depressa no início e vai-se aproximando do tempo real até ao fim
+        function progressFor(t, d) {
+          var fast = 0.6 * (1 - Math.exp(-t / 40)) + 0.37 * (1 - Math.exp(-t / 420));
+          var real = d > 0 ? Math.min(1, t / d) : 0;
+          var w = d > 0 ? Math.pow(real, 2) : 0;
+          var p = Math.min(0.995, fast * (1 - w) + real * w);
+          shown = Math.max(shown, p);
+          return shown * 100;
+        }
         wrap.appendChild(mp);
+        wrap.appendChild(bar);
       };
       document.head.appendChild(s);
     }

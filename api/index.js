@@ -226,10 +226,12 @@ async function adminStats(req, res, url) {
       if (o.status === 'paid') { byDay[d].paid++; byDay[d].revenue += o.total; }
     }
   }
+  const all = days >= 3650 ? orders : (await loadOrders(await listOrderIds(0, now + 60e3)));
+  const lifetimeRevenue = all.filter((o) => o.status === 'paid').reduce((s, o) => s + o.total, 0);
   const bumpStats = {};
   for (const o of paid) for (const i of o.items) if (i.type === 'bump') bumpStats[i.name] = (bumpStats[i.name] || 0) + 1;
   return send(res, 200, {
-    revenue, paidCount: paid.length, pendingCount: orders.filter((o) => o.status === 'pending').length,
+    revenue, lifetimeRevenue, paidCount: paid.length, pendingCount: orders.filter((o) => o.status === 'pending').length,
     pendingValue: orders.filter((o) => o.status === 'pending').reduce((a, o) => a + o.total, 0),
     totalCount: orders.length, refusedCount: orders.filter((o) => o.status === 'refused').length,
     ticket: paid.length ? Math.round(revenue / paid.length) : 0,
