@@ -1,13 +1,11 @@
 // Service worker do painel Xpertty: guarda o "esqueleto" da app para abrir rápido.
 // Os dados (/api) vão sempre à rede — nunca ficam em cache.
-const CACHE = 'xpertty-v2';
+const CACHE = 'xpertty-v3';
 const SHELL = [
   '/xpertty',
   '/assets/xpertty.css',
   '/assets/xpertty.js',
-  '/assets/xpertty/symbol.svg',
-  '/assets/xpertty/wordmark-blue.png',
-  '/assets/xpertty/logo-stacked-white.png',
+  '/assets/xpertty-icon.svg',
   '/assets/xpertty/icon-192.png',
 ];
 
