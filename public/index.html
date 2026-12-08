@@ -41,6 +41,16 @@
       /* esconde o tempo real e a barra de busca */
       --time-range: none; --time-display: none; --duration-display: none; --seek-backward-button: none; --seek-forward-button: none;
       --playback-rate-button: none; --rendition-menu-button: none; --captions-button: none; --airplay-button: none; --cast-button: none; --pip-button: none; }
+    .sound-cover { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; background: #0000004d; cursor: pointer; border: 0; padding: 0; width: 100%; font-family: inherit; }
+    .sound-box { background: var(--brand); color: #fff; border-radius: 16px; padding: 18px 22px; text-align: center; max-width: 82%; box-shadow: 0 12px 30px #0008; animation: pulse-soft 1.6s ease-in-out infinite; }
+    .sound-box svg { width: 46px; height: 46px; display: block; margin: 0 auto 8px; }
+    .sound-box b { display: block; font-size: 17px; font-weight: 800; line-height: 1.25; }
+    .sound-box span { display: block; font-size: 13px; margin-top: 4px; opacity: .92; }
+    .pause-modal { position: absolute; inset: 0; z-index: 7; background: #000000c7; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .pause-box { width: 100%; max-width: 330px; background: #0d0d0d; border: 2px solid var(--brand); border-radius: 14px; padding: 22px 18px; text-align: center; color: #fff; }
+    .pause-box h3 { margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.3; }
+    .pause-box p { margin: 0 0 16px; font-size: 13px; opacity: .85; }
+    .pause-box button { background: var(--brand); color: #fff; border: 0; border-radius: 10px; padding: 13px 20px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit; }
     .fake-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #ffffff2e; z-index: 5; pointer-events: none; }
     .fake-progress div { height: 100%; width: 0; background: #e00; transition: width .5s ease-out; }
     .cta-wrap { margin-top: 24px; display: flex; justify-content: center; }
@@ -95,7 +105,7 @@
       </div>
     </div>
 
-    <div class="cta-wrap hidden" id="ctaWrap">
+    <div class="cta-wrap" id="ctaWrap">
       <a class="cta" id="cta" href="/checkout">Eu quero o protocolo</a>
     </div>
 
@@ -137,7 +147,7 @@
 
     // Player (Bunny Stream via player.js)
     var DEFAULT_VIDEO = 'https://iframe.mediadelivery.net/embed/770366/01cce4fe-3f62-4404-94e2-b3c3c496d33e?autoplay=false&preload=true&responsive=true&showSpeed=false&showHeatmap=false';
-    var ctaSeconds = 60;
+    var ctaSeconds = 0;
     var iframe = document.getElementById('video');
     var playerEl = document.getElementById('player');
     var player = null, muted = false, ctaShown = false;
@@ -186,6 +196,8 @@
         mp.setAttribute('playback-id', id);
         mp.setAttribute('playsinline', '');
         mp.setAttribute('nohotkeys', '');
+        mp.setAttribute('autoplay', 'muted');
+        mp.setAttribute('muted', '');
         mp.setAttribute('metadata-video-title', 'Protocolo Natural Dra. Sara');
         var bar = document.createElement('div');
         bar.className = 'fake-progress';
@@ -206,8 +218,38 @@
           shown = Math.max(shown, p);
           return shown * 100;
         }
+        // Aviso para ativar o som (aparece sempre que o vídeo está sem som)
+        var cover = document.createElement('button');
+        cover.className = 'sound-cover';
+        cover.setAttribute('aria-label', 'Ativar o som');
+        cover.innerHTML = '<div class="sound-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg><b>O seu vídeo já começou</b><span>Toque aqui para ativar o som</span></div>';
+        var firstUnmute = true;
+        cover.onclick = function () {
+          if (firstUnmute) { try { mp.currentTime = 0; } catch (e) {} firstUnmute = false; }
+          mp.muted = false; mp.volume = 1;
+          var pr = mp.play(); if (pr && pr.catch) pr.catch(function () {});
+          syncCover();
+        };
+        function syncCover() { cover.classList.toggle('hidden', !mp.muted); }
+        mp.addEventListener('volumechange', syncCover);
+        mp.addEventListener('loadedmetadata', syncCover);
+
+        // Aviso ao pausar
+        var pauseModal = document.createElement('div');
+        pauseModal.className = 'pause-modal hidden';
+        pauseModal.innerHTML = '<div class="pause-box"><h3>Atenção! Continue a ver o vídeo até ao final</h3><p>A Dra. Sara explica a receita passo a passo nos próximos minutos.</p><button type="button">Continuar a ver</button></div>';
+        pauseModal.querySelector('button').onclick = function () { var pr = mp.play(); if (pr && pr.catch) pr.catch(function () {}); };
+        mp.addEventListener('pause', function () { if (!mp.ended && mp.currentTime > 0.5) pauseModal.classList.remove('hidden'); });
+        mp.addEventListener('play', function () { pauseModal.classList.add('hidden'); });
+        mp.addEventListener('playing', function () { pauseModal.classList.add('hidden'); });
+        mp.addEventListener('ended', function () { pauseModal.classList.add('hidden'); });
+
         wrap.appendChild(mp);
         wrap.appendChild(bar);
+        wrap.appendChild(cover);
+        wrap.appendChild(pauseModal);
+        // Se o navegador bloquear o autoplay, tenta de novo já sem som
+        setTimeout(function () { if (mp.paused && !mp.ended) { mp.muted = true; var pr = mp.play(); if (pr && pr.catch) pr.catch(function () {}); } }, 1500);
       };
       document.head.appendChild(s);
     }
@@ -225,7 +267,7 @@
     (window.xpConfig || Promise.resolve(null)).then(function (cfg) {
       if (cfg && cfg.sales) {
         if (cfg.sales.ctaSeconds >= 0) ctaSeconds = Number(cfg.sales.ctaSeconds);
-        if (ctaSeconds === 0) showCta();
+        if (ctaSeconds > 0 && !ctaShown) document.getElementById('ctaWrap').classList.add('hidden');
       }
       if (cfg && cfg.store && cfg.store.whatsapp) document.getElementById('waLink').href = 'https://wa.me/' + cfg.store.whatsapp;
       var muxId = cfg && cfg.sales ? cfg.sales.muxPlaybackId : DEFAULT_MUX;
